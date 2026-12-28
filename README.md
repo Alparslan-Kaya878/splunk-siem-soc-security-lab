@@ -22,7 +22,7 @@ The project was completed in December 2026 as part of the OAK Academy Cyber Secu
 ## Tools and Technologies
 
 | Tool / Technology | Purpose |
-| --- | --- |
+|---|---|
 | Splunk Enterprise | Centralized SIEM and security monitoring |
 | Splunk Universal Forwarder | Log collection and forwarding |
 | SPL | Security event analysis and detection |
@@ -42,7 +42,9 @@ The project was completed in December 2026 as part of the OAK Academy Cyber Secu
 - Troubleshooting of Sysmon access permission issues
 - Successful verification of four Windows log sources
 
-[View Windows Universal Forwarder screenshots](screenshots/01_Windows_Universal_Forwarder/)
+![Successful Windows and Sysmon Log Ingestion](screenshots/01_Windows_Universal_Forwarder/11_successful_windows_sysmon_log_ingestion.png)
+
+[View Windows Universal Forwarder screenshots](screenshots/01_Windows_Universal_Forwarder)
 
 ## 2. Linux Universal Forwarder
 
@@ -51,7 +53,9 @@ The project was completed in December 2026 as part of the OAK Academy Cyber Secu
 - Authentication and system log input configuration
 - Successful ingestion of Linux logs
 
-[View Linux Universal Forwarder screenshots](screenshots/02_Linux_Universal_Forwarder/)
+![Successful Linux Log Ingestion](screenshots/02_Linux_Universal_Forwarder/05_successful_linux_log_ingestion.png)
+
+[View Linux Universal Forwarder screenshots](screenshots/02_Linux_Universal_Forwarder)
 
 ## 3. Sysmon Installation and Configuration
 
@@ -60,7 +64,9 @@ The project was completed in December 2026 as part of the OAK Academy Cyber Secu
 - Application of the SwiftOnSecurity XML configuration
 - Verification of active monitoring settings
 
-[View Sysmon configuration screenshots](screenshots/03_Sysmon_Installation_Configuration/)
+![Active Sysmon Configuration](screenshots/03_Sysmon_Installation_Configuration/05_sysmon_active_configuration.png)
+
+[View Sysmon configuration screenshots](screenshots/03_Sysmon_Installation_Configuration)
 
 ## 4. Log Ingestion Verification
 
@@ -70,17 +76,19 @@ A timestamp discrepancy of approximately four minutes was identified during inge
 
 Time synchronization using NTP was recommended to improve timestamp accuracy and event correlation.
 
-[View log ingestion verification screenshots](screenshots/04_Log_Ingestion_Verification/)
+![Windows and Sysmon Ingestion Latency Verification](screenshots/04_Log_Ingestion_Verification/05_windows_sysmon_ingestion_latency_verification.png)
+
+[View log ingestion verification screenshots](screenshots/04_Log_Ingestion_Verification)
 
 ## 5. SPL Queries and Security Event Analysis
 
 A total of 9,913 events were identified during the log source inventory analysis across two monitored endpoints and six log sources.
 
 | Endpoint | Events |
-| --- | ---: |
+|---|---:|
 | Windows | 9,612 |
 | Linux | 301 |
-| Total | 9,913 |
+| **Total** | **9,913** |
 
 The analysis included:
 
@@ -91,7 +99,9 @@ The analysis included:
 - User account management
 - Log source and event distribution analysis
 
-[View SPL query screenshots](screenshots/05_SPL_Queries/)
+![Windows and Linux Log Source Inventory](screenshots/05_SPL_Queries/01_windows_linux_log_source_inventory.png)
+
+[View SPL query screenshots](screenshots/05_SPL_Queries)
 
 ## 6. Security Detection Use Cases
 
@@ -101,17 +111,23 @@ Windows Security Event ID 4624 was used to monitor successful authentication act
 
 The detection query was validated using collected Windows Security Event Logs.
 
-[View successful logon detection](screenshots/06_Security_Use_Cases/01_Successful_Logon_Detection/)
+![Successful Logon Detection Results](screenshots/06_Security_Use_Cases/01_Successful_Logon_Detection/01_successful_logon_query_results.png)
+
+[View successful logon detection](screenshots/06_Security_Use_Cases/01_Successful_Logon_Detection)
 
 ### 6.2 SSH Brute Force Detection
 
 A detection query was developed to identify potential brute force attempts based on repeated SSH authentication failures within a rolling five-minute window.
 
-The detection threshold was set to ten failed authentication attempts.
+The detection threshold was set to ten failed authentication attempts per source IP and target user on each host.
 
 Actual laboratory logs and synthetic test data were analyzed separately to validate the detection logic.
 
-[View brute force detection](screenshots/06_Security_Use_Cases/02_Brute_Force_Detection/)
+The synthetic validation confirmed that nine failed attempts remained below the threshold, while ten failed attempts were classified as a potential brute force attempt.
+
+![SSH Brute Force Detection Threshold Validation](screenshots/06_Security_Use_Cases/02_Brute_Force_Detection/02_brute_force_simulation_validation.png)
+
+[View brute force detection](screenshots/06_Security_Use_Cases/02_Brute_Force_Detection)
 
 ### 6.3 Suspicious Process Detection
 
@@ -121,7 +137,9 @@ A benign test command was used to validate the detection query successfully.
 
 Encoded PowerShell execution was treated as an indicator requiring further investigation rather than definitive evidence of malicious activity.
 
-[View suspicious process detection](screenshots/06_Security_Use_Cases/03_Suspicious_Process_Detection/)
+![Suspicious PowerShell Process Detection](screenshots/06_Security_Use_Cases/03_Suspicious_Process_Detection/02_suspicious_process_detection_results.png)
+
+[View suspicious process detection](screenshots/06_Security_Use_Cases/03_Suspicious_Process_Detection)
 
 ## 7. SOC Monitoring Dashboard and Reports
 
@@ -134,12 +152,14 @@ The dashboard included:
 - Suspicious Process Detection
 - Windows and Linux Log Source Overview
 
-[View dashboard and report screenshots](screenshots/07_Dashboards_Reports/)
+![Centralized SOC Security Monitoring Dashboard](screenshots/07_Dashboards_Reports/02_dashboard_visualization_and_verification.png)
+
+[View dashboard and report screenshots](screenshots/07_Dashboards_Reports)
 
 ## Project Outcomes
 
 | Metric | Result |
-| --- | ---: |
+|---|---:|
 | Monitored endpoints | 2 |
 | Integrated log sources | 6 |
 | Events identified during log inventory | 9,913 |
